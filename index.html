@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>補助金申請チェックリスト｜民泊事業</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0e0f13;
+    --surface: #16181f;
+    --surface2: #1e2028;
+    --border: #2a2d38;
+    --text: #e8eaf0;
+    --text-sub: #8b8fa8;
+    --accent-green: #3ddc84;
+    --accent-yellow: #ffd166;
+    --accent-red: #ff6b6b;
+    --accent-blue: #4f9eff;
+    --accent-purple: #a78bfa;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+  }
+
+  .header {
+    max-width: 780px;
+    margin: 0 auto 32px;
+  }
+
+  .header-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-green);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+
+  .header-sub {
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+
+  .progress-bar-wrap {
+    max-width: 780px;
+    margin: 0 auto 32px;
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-bottom: 10px;
+  }
+
+  .progress-label span:last-child {
+    font-family: 'DM Mono', monospace;
+    color: var(--accent-green);
+  }
+
+  .progress-bar {
+    background: var(--border);
+    height: 6px;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+    border-radius: 99px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+    width: 0%;
+  }
+
+  .section {
+    max-width: 780px;
+    margin: 0 auto 24px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-icon {
+    font-size: 16px;
+  }
+
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .badge-urgent { background: rgba(255,107,107,0.15); color: var(--accent-red); border: 1px solid rgba(255,107,107,0.3); }
+  .badge-soon { background: rgba(255,209,102,0.15); color: var(--accent-yellow); border: 1px solid rgba(255,209,102,0.3); }
+  .badge-open { background: rgba(61,220,132,0.12); color: var(--accent-green); border: 1px solid rgba(61,220,132,0.25); }
+  .badge-prep { background: rgba(167,139,250,0.12); color: var(--accent-purple); border: 1px solid rgba(167,139,250,0.25); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: border-color 0.2s;
+    overflow: hidden;
+  }
+
+  .card:hover { border-color: #3a3d4e; }
+  .card.done { opacity: 0.5; }
+  .card.done .card-title { text-decoration: line-through; }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 16px;
+    cursor: pointer;
+  }
+
+  .checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .checkbox.checked {
+    background: var(--accent-green);
+    border-color: var(--accent-green);
+  }
+
+  .checkbox.checked::after {
+    content: '';
+    width: 10px;
+    height: 6px;
+    border-left: 2px solid #0e0f13;
+    border-bottom: 2px solid #0e0f13;
+    transform: rotate(-45deg) translateY(-2px);
+    display: block;
+  }
+
+  .card-body { flex: 1; }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+    flex-wrap: wrap;
+  }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .card-desc {
+    font-size: 12px;
+    color: var(--text-sub);
+    line-height: 1.5;
+  }
+
+  .card-amount {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent-yellow);
+    flex-shrink: 0;
+    text-align: right;
+    margin-top: 2px;
+  }
+
+  .steps-wrap {
+    border-top: 1px solid var(--border);
+    padding: 12px 16px 14px 50px;
+    background: rgba(0,0,0,0.2);
+  }
+
+  .steps-label {
+    font-size: 11px;
+    color: var(--text-sub);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .step:last-child { margin-bottom: 0; }
+
+  .step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-blue);
+    background: rgba(79,158,255,0.1);
+    border: 1px solid rgba(79,158,255,0.2);
+    border-radius: 4px;
+    padding: 1px 6px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .step-text {
+    font-size: 12px;
+    color: var(--text-sub);
+    line-height: 1.5;
+  }
+
+  .step-text a {
+    color: var(--accent-blue);
+    text-decoration: none;
+  }
+
+  .step-text a:hover { text-decoration: underline; }
+
+  .step-checkbox {
+    width: 15px;
+    height: 15px;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .step-checkbox.checked {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+  }
+
+  .step-checkbox.checked::after {
+    content: '';
+    width: 7px;
+    height: 4px;
+    border-left: 1.5px solid #0e0f13;
+    border-bottom: 1.5px solid #0e0f13;
+    transform: rotate(-45deg) translateY(-1px);
+    display: block;
+  }
+
+  .deadline-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 1px 7px;
+    border-radius: 4px;
+    background: rgba(255,107,107,0.1);
+    color: var(--accent-red);
+    border: 1px solid rgba(255,107,107,0.2);
+  }
+
+  .notice {
+    max-width: 780px;
+    margin: 0 auto 20px;
+    background: rgba(79,158,255,0.07);
+    border: 1px solid rgba(79,158,255,0.2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: #8eb8ff;
+    line-height: 1.6;
+  }
+
+  .notice strong { color: var(--accent-blue); }
+
+  .expand-btn {
+    font-size: 11px;
+    color: var(--text-sub);
+    cursor: pointer;
+    user-select: none;
+    padding: 0 16px 12px;
+    display: block;
+    transition: color 0.15s;
+  }
+  .expand-btn:hover { color: var(--accent-blue); }
+
+  .footer {
+    max-width: 780px;
+    margin: 32px auto 0;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-sub);
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-tag">// 補助金申請ガイド — 民泊事業 2026</div>
+  <h1>今すぐ動ける補助金チェックリスト</h1>
+  <div class="header-sub">旦那さん名義（静岡住民票・個人事業主）｜物件：静岡1件・東京2件・大阪開業予定</div>
+</div>
+
+<div class="progress-bar-wrap">
+  <div class="progress-label">
+    <span>完了ステップ</span>
+    <span id="progress-text">0 / 0</span>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+</div>
+
+<div class="notice">
+  <strong>⚡ 最優先：</strong>「小規模事業者持続化補助金」第19回の締切は <strong>4月30日</strong>。書類準備に商工会へ行く必要あり（締切4月16日）。今すぐ近くの商工会に予約を！
+</div>
+
+<!-- SECTION 1 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">🔴</span>
+    <span class="section-title">今すぐ申請できる（締切あり）</span>
+  </div>
+
+  <!-- 小規模持続化 -->
+  <div class="card" id="card-0">
+    <div class="card-top" onclick="toggleExpand('expand-0')">
+      <div class="checkbox" id="check-0" onclick="event.stopPropagation(); toggleCheck(0, 'main')"></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="badge badge-urgent">⚠ 4月30日締切</span>
+          <span class="badge badge-open">全物件共通</span>
+          <span class="badge badge-open">個人事業主◎</span>
+        </div>
+        <div class="card-title">小規模事業者持続化補助金（第19回）</div>
+        <div class="card-desc">集客・広告・Web制作・予約システム導入などソフト面を補助。採択率が高く、民泊初心者にもおすすめ。</div>
+      </div>
+      <div class="card-amount">上限 50〜250万円<br>補助率 2/3</div>
+    </div>
+    <span class="expand-btn" id="expand-btn-0" onclick="toggleExpand('expand-0')">▶ 申請ステップを開く</span>
+    <div class="steps-wrap" id="expand-0" style="display:none">
+      <div class="steps-label">申請ステップ</div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-0-0" onclick="toggleCheck(0, 'sub', 0)"></div>
+        <span class="step-num">01</span>
+        <div class="step-text"><strong>GビズIDプライム取得</strong>（未取得の場合）— 発行まで1〜2週間かかるので最初に申請を。<br><a href="https://gbiz-id.go.jp/" target="_blank">→ gbiz-id.go.jp</a></div>
+      </div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-0-1" onclick="toggleCheck(0, 'sub', 1)"></div>
+        <span class="step-num">02</span>
+        <div class="step-text"><strong>近くの商工会 or 商工会議所に連絡</strong>して経営相談の予約を入れる（書類発行締切 <span style="color:var(--accent-red)">4月16日</span>）</div>
+      </div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-0-2" onclick="toggleCheck(0, 'sub', 2)"></div>
+        <span class="step-num">03</span>
+        <div class="step-text"><strong>経営計画書を作成</strong> — 「現状・課題・目標・補助事業の内容」を記載。民泊の集客強化・予約管理システム導入などをテーマに</div>
+      </div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-0-3" onclick="toggleCheck(0, 'sub', 3)"></div>
+        <span class="step-num">04</span>
+        <div class="step-text"><strong>商工会から「事業支援計画書（様式4）」を発行してもらう</strong>（経営相談後に発行）</div>
+      </div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-0-4" onclick="toggleCheck(0, 'sub', 4)"></div>
+        <span class="step-num">05</span>
+        <div class="step-text"><strong>Jグランツから電子申請</strong>（GビズIDが必要）— 締切 <span style="color:var(--accent-red)">4月30日 17:00</span><br><a href="https://jgrants.go.jp/" target="_blank">→ jgrants.go.jp</a></div>
+      </div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-0-5" onclick="toggleCheck(0, 'sub', 5)"></div>
+        <span class="step-num">06</span>
+        <div class="step-text"><strong>添付書類を準備</strong> — 直近の確定申告書（第一表・第二表）、開業届のコピー</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- デジタル化AI補助金 -->
+  <div class="card" id="card-1">
+    <div class="card-top" onclick="toggleExpand('expand-1')">
+      <div class="checkbox" id="check-1" onclick="event.stopPropagation(); toggleCheck(1, 'main')"></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="badge badge-soon">5月12日 1次締切</span>
+          <span class="badge badge-open">全物件共通</span>
+          <span class="badge badge-open">個人事業主◎</span>
+        </div>
+        <div class="card-title">デジタル化・AI導入補助金2026（旧：IT導入補助金）</div>
+        <div class="card-desc">予約管理システム・チャンネルマネージャー・会計ソフト・スマートロック管理ツールなどのIT導入費を補助。</div>
+      </div>
+      <div class="card-amount">上限 150〜450万円<br>補助率 1/2〜2/3</div>
+    </div>
+    <span class="expand-btn" id="expand-btn-1" onclick="toggleExpand('expand-1')">▶ 申請ステップを開く</span>
+    <div class="steps-wrap" id="expand-1" style="display:none">
+      <div class="steps-label">申請ステップ</div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-1-0" onclick="toggleCheck(1, 'sub', 0)"></div>
+        <span class="step-num">01</span>
+        <div class="step-text"><strong>GビズIDプライム取得</strong>（持続化補助金と共用可）<br><a href="https://gbiz-id.go.jp/" target="_blank">→ gbiz-id.go.jp</a></div>
+      </div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-1-1" onclick="toggleCheck(1, 'sub', 1)"></div>
+        <span class="step-num">02</span>
+        <div class="step-text"><strong>SECURITY ACTION 二つ星宣言</strong>（必須要件）<br><a href="https://security-action.jp/" target="_blank">→ security-action.jp</a></div>
+      </div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-1-2" onclick="toggleCheck(1, 'sub', 2)"></div>
+        <span class="step-num">03</span>
+        <div class="step-text"><strong>導入したいITツールと「IT導入支援事業者」を選定</strong> — AirHost、Beds24、freeeなどが対象ツールとして登録されているか確認</div>
+      </div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-1-3" onclick="toggleCheck(1, 'sub', 3)"></div>
+        <span class="step-num">04</span>
+        <div class="step-text"><strong>IT導入支援事業者と連絡を取り、申請マイページのアカウント登録</strong><br><a href="https://it-shien.smrj.go.jp/" target="_blank">→ it-shien.smrj.go.jp</a></div>
+      </div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-1-4" onclick="toggleCheck(1, 'sub', 4)"></div>
+        <span class="step-num">05</span>
+        <div class="step-text"><strong>申請マイページから交付申請</strong> — 1次締切 <span style="color:var(--accent-yellow)">5月12日 17:00</span>（2次以降もあり）</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">🟡</span>
+    <span class="section-title">大阪開業前に申請（物件決まり次第すぐ動く）</span>
+  </div>
+
+  <!-- 大阪府新法民泊 -->
+  <div class="card" id="card-2">
+    <div class="card-top" onclick="toggleExpand('expand-2')">
+      <div class="checkbox" id="check-2" onclick="event.stopPropagation(); toggleCheck(2, 'main')"></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="badge badge-open">令和8年2月27日締切</span>
+          <span class="badge badge-open">大阪物件のみ</span>
+          <span class="badge badge-open">届出前でも可</span>
+        </div>
+        <div class="card-title">大阪府 新法民泊施設の環境整備促進事業補助金（令和7年度）</div>
+        <div class="card-desc">インバウンド向け多言語対応・Wi-Fi・スマートロック・消防設備・ペットツーリズム対応など幅広い施設整備が対象。届出前（予定者）でも申請OK。</div>
+      </div>
+      <div class="card-amount">上限 40万円/施設<br>補助率 1/2</div>
+    </div>
+    <span class="expand-btn" id="expand-btn-2" onclick="toggleExpand('expand-2')">▶ 申請ステップを開く</span>
+    <div class="steps-wrap" id="expand-2" style="display:none">
+      <div class="steps-label">申請ステップ</div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-2-0" onclick="toggleCheck(2, 'sub', 0)"></div>
+        <span class="step-num">01</span>
+        <div class="step-text"><strong>大阪府行政オンラインシステムのアカウント作成</strong><br><a href="https://www.pref.osaka.lg.jp/o070070/toshimiryoku/syukuhaku_hojyo/r7shinpou_hojyo.html" target="_blank">→ 大阪府公式ページで確認</a></div>
+      </div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-2-1" onclick="toggleCheck(2, 'sub', 1)"></div>
+        <span class="step-num">02</span>
+        <div class="step-text"><strong>補助金申請・交付決定通知を受け取る（先に申請！）</strong><br>⚠ 着手（契約・発注）は交付決定通知を受け取った後に行うこと</div>
+      </div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-2-2" onclick="toggleCheck(2, 'sub', 2)"></div>
+        <span class="step-num">03</span>
+        <div class="step-text"><strong>交付決定後に施設整備・機器購入などを実施</strong>（見積書・発注書・領収書を保管）</div>
+      </div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-2-3" onclick="toggleCheck(2, 'sub', 3)"></div>
+        <span class="step-num">04</span>
+        <div class="step-text"><strong>令和8年3月31日までに実績報告を提出</strong>（領収書・写真等）</div>
+      </div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-2-4" onclick="toggleCheck(2, 'sub', 4)"></div>
+        <span class="step-num">05</span>
+        <div class="step-text">注意：<strong>同一事業者につき1施設まで</strong>。予算上限に達したら終了のため早めに動くこと</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">🟢</span>
+    <span class="section-title">共通の事前準備（すべての補助金に必要）</span>
+  </div>
+
+  <!-- GビズID -->
+  <div class="card" id="card-3">
+    <div class="card-top" onclick="toggleExpand('expand-3')">
+      <div class="checkbox" id="check-3" onclick="event.stopPropagation(); toggleCheck(3, 'main')"></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="badge badge-prep">最初に必須</span>
+        </div>
+        <div class="card-title">GビズIDプライムアカウント取得</div>
+        <div class="card-desc">ほぼすべての国の補助金申請に必要。発行まで1〜2週間かかるため最優先で申請すること。</div>
+      </div>
+      <div class="card-amount">無料<br>1〜2週間</div>
+    </div>
+    <span class="expand-btn" id="expand-btn-3" onclick="toggleExpand('expand-3')">▶ 手順を開く</span>
+    <div class="steps-wrap" id="expand-3" style="display:none">
+      <div class="steps-label">取得手順</div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-3-0" onclick="toggleCheck(3, 'sub', 0)"></div>
+        <span class="step-num">01</span>
+        <div class="step-text"><a href="https://gbiz-id.go.jp/" target="_blank">gbiz-id.go.jp</a> にアクセス → 「GビズIDプライム」で申請</div>
+      </div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-3-1" onclick="toggleCheck(3, 'sub', 1)"></div>
+        <span class="step-num">02</span>
+        <div class="step-text">必要書類：印鑑証明書 + 印鑑登録カード（個人事業主の場合）</div>
+      </div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-3-2" onclick="toggleCheck(3, 'sub', 2)"></div>
+        <span class="step-num">03</span>
+        <div class="step-text">書類郵送後、事務局からID・パスワードが届くのを待つ（1〜2週間）</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 開業届・青色申告 -->
+  <div class="card" id="card-4">
+    <div class="card-top" onclick="toggleExpand('expand-4')">
+      <div class="checkbox" id="check-4" onclick="event.stopPropagation(); toggleCheck(4, 'main')"></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="badge badge-prep">要確認</span>
+        </div>
+        <div class="card-title">開業届・青色申告承認申請書の提出確認</div>
+        <div class="card-desc">補助金申請時に「確定申告書」の提出が必要。青色申告なら65万円控除もあり、節税面でも有利。</div>
+      </div>
+      <div class="card-amount">無料<br>税務署へ</div>
+    </div>
+    <span class="expand-btn" id="expand-btn-4" onclick="toggleExpand('expand-4')">▶ 確認事項を開く</span>
+    <div class="steps-wrap" id="expand-4" style="display:none">
+      <div class="steps-label">確認事項</div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-4-0" onclick="toggleCheck(4, 'sub', 0)"></div>
+        <span class="step-num">01</span>
+        <div class="step-text">旦那さん名義で<strong>開業届が提出済み</strong>かを確認（提出コピーを手元に保管）</div>
+      </div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-4-1" onclick="toggleCheck(4, 'sub', 1)"></div>
+        <span class="step-num">02</span>
+        <div class="step-text">未提出なら最寄りの税務署 or e-Taxで「個人事業の開業届」を提出</div>
+      </div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-4-2" onclick="toggleCheck(4, 'sub', 2)"></div>
+        <span class="step-num">03</span>
+        <div class="step-text">青色申告未対応なら「青色申告承認申請書」も同時提出（翌年から節税効果あり）</div>
+      </div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-4-3" onclick="toggleCheck(4, 'sub', 3)"></div>
+        <span class="step-num">04</span>
+        <div class="step-text">直近の<strong>確定申告書（第一表・第二表）のコピー</strong>を準備して保管</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">🔵</span>
+    <span class="section-title">東京物件向け（次回公募を待つ）</span>
+  </div>
+
+  <div class="card" id="card-5">
+    <div class="card-top" onclick="toggleExpand('expand-5')">
+      <div class="checkbox" id="check-5" onclick="event.stopPropagation(); toggleCheck(5, 'main')"></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="badge badge-prep">情報収集中</span>
+          <span class="badge badge-open">東京物件のみ</span>
+        </div>
+        <div class="card-title">観光関連事業者デジタルシフト応援事業補助金（東京観光財団）</div>
+        <div class="card-desc">都内宿泊施設向けのデジタル化補助金。令和7年度は上限200万円に拡大。次回公募の開始を東京観光財団のサイトで確認しておく。</div>
+      </div>
+      <div class="card-amount">上限 200万円<br>補助率 2/3</div>
+    </div>
+    <span class="expand-btn" id="expand-btn-5" onclick="toggleExpand('expand-5')">▶ 準備事項を開く</span>
+    <div class="steps-wrap" id="expand-5" style="display:none">
+      <div class="steps-label">今できる準備</div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-5-0" onclick="toggleCheck(5, 'sub', 0)"></div>
+        <span class="step-num">01</span>
+        <div class="step-text"><a href="https://www.tcvb.or.jp/jp/project/infra/digital-shift/" target="_blank">東京観光財団の公式ページ</a>をブックマークして次回公募開始を監視</div>
+      </div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-5-1" onclick="toggleCheck(5, 'sub', 1)"></div>
+        <span class="step-num">02</span>
+        <div class="step-text">東京都内の宿泊施設（旅館業 or 住宅宿泊事業届出）として登録されているか確認</div>
+      </div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-5-2" onclick="toggleCheck(5, 'sub', 2)"></div>
+        <span class="step-num">03</span>
+        <div class="step-text">導入したいシステム（予約管理・清掃管理・チェックイン自動化等）を事前にリストアップ</div>
+      </div>
+      <div class="step">
+        <div class="step-checkbox" id="substep-5-3" onclick="toggleCheck(5, 'sub', 3)"></div>
+        <span class="step-num">04</span>
+        <div class="step-text">申請者は「東京都内の宿泊施設の事業者」が条件 — 旦那さん名義 or 妻名義どちらで申請するか整理しておく</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  ※ 補助金の内容・期限は変更されることがあります。申請前に必ず各公式サイトで最新情報をご確認ください。<br>
+  チェックはブラウザを閉じるとリセットされます。
+</div>
+
+<script>
+  const subStepCounts = [6, 5, 5, 3, 4, 4];
+  const state = {
+    main: [false, false, false, false, false, false],
+    sub: subStepCounts.map(n => Array(n).fill(false))
+  };
+
+  function toggleCheck(cardIdx, type, subIdx) {
+    if (type === 'main') {
+      state.main[cardIdx] = !state.main[cardIdx];
+      document.getElementById(`check-${cardIdx}`).classList.toggle('checked', state.main[cardIdx]);
+      document.getElementById(`card-${cardIdx}`).classList.toggle('done', state.main[cardIdx]);
+    } else {
+      state.sub[cardIdx][subIdx] = !state.sub[cardIdx][subIdx];
+      document.getElementById(`substep-${cardIdx}-${subIdx}`).classList.toggle('checked', state.sub[cardIdx][subIdx]);
+    }
+    updateProgress();
+  }
+
+  function toggleExpand(id) {
+    const el = document.getElementById(id);
+    const cardIdx = id.replace('expand-', '');
+    const btn = document.getElementById(`expand-btn-${cardIdx}`);
+    const isOpen = el.style.display !== 'none';
+    el.style.display = isOpen ? 'none' : 'block';
+    btn.textContent = isOpen ? '▶ 申請ステップを開く' : '▼ 閉じる';
+    if (btn.textContent === '▶ 情報収集中' || btn.textContent.includes('確認') || btn.textContent.includes('準備')) {
+      btn.textContent = isOpen ? '▶ 確認事項を開く' : '▼ 閉じる';
+    }
+    // Fix button label
+    const labels = ['申請ステップ', '申請ステップ', '申請ステップ', '取得手順', '確認事項', '準備事項'];
+    btn.textContent = isOpen ? `▶ ${labels[cardIdx]}を開く` : '▼ 閉じる';
+  }
+
+  function updateProgress() {
+    let total = 0, done = 0;
+    state.sub.forEach((arr, ci) => {
+      arr.forEach((v, si) => {
+        total++;
+        if (v) done++;
+      });
+    });
+    document.getElementById('progress-text').textContent = `${done} / ${total}`;
+    document.getElementById('progress-fill').style.width = total > 0 ? `${(done/total)*100}%` : '0%';
+  }
+
+  updateProgress();
+</script>
+</body>
+</html>
